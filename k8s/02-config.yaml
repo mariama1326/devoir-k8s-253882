@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: etudiant
+  namespace: ex-253882
+data:
+  MATRICULE: "253882"
+  NOM_COMPLET: "Marieme DIOP"
+  COULEUR: "darkorange"
