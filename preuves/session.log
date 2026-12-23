@@ -203,4 +203,61 @@ limitrange/limites created
 [?2004h[20:33:58 253882@MaRyamD Devoir-k8s]$ [7mbash k8s/02-secret.sh[27mbash k8s/02-secret.sh
 [?2004lMot de passe PostgreSQL : 
 secret/db-secret created
-[?2004h[20:34:25 253882@MaRyamD Devoir-k8s]$ ^[[200~kubectl describe resourcequota,limitrange~[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[
+[?2004h[20:34:25 253882@MaRyamD Devoir-k8s]$ ^[[200~kubectl describe resourcequota,limitrange~[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mkubectl describe resourcequota,limitrange[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl describe resourcequota,limitrange
+[?2004lName:                   quota
+Namespace:              ex-253882
+Resource                Used  Hard
+--------                ----  ----
+limits.memory           0     3Gi
+persistentvolumeclaims  0     2
+pods                    0     20
+requests.cpu            0     1
+requests.memory         0     1Gi
+
+
+Name:       limites
+Namespace:  ex-253882
+Type        Resource  Min  Max  Default Request  Default Limit  Max Limit/Request Ratio
+----        --------  ---  ---  ---------------  -------------  -----------------------
+Container   memory    -    -    32Mi             128Mi          -
+Container   cpu       -    -    20m              -              -
+[?2004h[20:34:43 253882@MaRyamD Devoir-k8s]$ [K[20:34:43 253882@MaRyamD Devoir-k8s]$ [K[20:34:43 253882@MaRyamD Devoir-k8s]$ [7mgit add -A && git commit -m "ex1 : quota, limites, configuration" && git push[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add -A && git commit -m "ex1 : quota, limites, configuration" && git push
+[?2004l[develop 18406c7] ex1 : quota, limites, configuration
+ 4 files changed, 198 insertions(+), 1 deletion(-)
+ create mode 100644 k8s/01-quota.yaml
+ create mode 100644 k8s/02-config.yaml
+ create mode 100644 k8s/02-secret.sh
+Username for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/mariama1326/Devoir-k8s.git/'
+[?2004h[20:44:02 253882@MaRyamD Devoir-k8s]$ git add -A && git commit -m "ex1 : quota, limites, configuration" && git push
+[?2004lOn branch develop
+Your branch is ahead of 'origin/develop' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+[?2004h[20:44:05 253882@MaRyamD Devoir-k8s]$ git add -A && git commit -m "ex1 : quota, limites, configuration" && git push
+[?2004lOn branch develop
+Your branch is ahead of 'origin/develop' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+[?2004h[20:44:21 253882@MaRyamD Devoir-k8s]$ [K[20:44:21 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/mariama1326/Devoir-k8s.git/'
+[?2004h[20:45:11 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/mariama1326/Devoir-k8s.git/'
+[?2004h[20:45:21 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+Enumerating objects: 12, done.
+Counting objects:   8% (1/12)Counting objects:  16% (2/12)Counting objects:  25% (3/12)Counting objects:  33% (4/12)Counting objects:  41% (5/12)Counting objects:  50% (6/12)Counting objects:  58% (7/12)Counting objects:  66% (8/12)Counting objects:  75% (9/12)Counting objects:  83% (10/12)Counting objects:  91% (11/12)Counting objects: 100% (12/12)Counting objects: 100% (12/12), done.
+Delta compression using up to 12 threads
+Compressing objects:  12% (1/8)Compressing objects:  25% (2/8)Compressing objects:  37% (3/8)Compressing objects:  50% (4/8)Compressing objects:  62% (5/8)Compressing objects:  75% (6/8)Compressing objects:  87% (7/8)Compressing objects: 100% (8/8)Compressing objects: 100% (8/8), done.
+Writing objects: 
