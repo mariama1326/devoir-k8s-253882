@@ -310,4 +310,31 @@ Accès aux NodePorts .... http://127.0.0.1:<port>
 [?2004lError from server (NotFound): deployments.apps "api" not found
 Error from server (NotFound): services "api" not found
 [?2004h[20:52:42 253882@MaRyamD Devoir-k8s]$ [7mcat > k8s/10-api.yaml <<'EOF'[27m
-[7m{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"api","namespace":"ex-253882","annotations":{"kubernetes
+[7m{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"api","namespace":"ex-253882","annotations":{"kubernetes.[27m[7mi[27m[7mo/change-cause":"v1 : VERSION=1"}},"spec":{"replicas":2,"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":[27m[7m1[27m[7m,"maxUnavailable":0}},"selector":{"matchLabels":{"app":"api"}},"template":{"metadata":{"labels":{"app":"api"}},"spec":{[27m[7m"[27m[7mcontainers":[{"name":"api","image":"registry.k8s.io/e2e-test-images/agnhost:2.40","args":["netexec","--http-port=8080"][27m[7m,[27m[7m"ports":[{"name":"http","containerPort":8080}],"env":[{"name":"VERSION","value":"1"}],"resources":{"requests":{"cpu":"5[27m[7m0[27m[7mm","memory":"32Mi"},"limits":{"memory":"128Mi"}},"readinessProbe":{"httpGet":{"path":"/healthz","port":"http"}},"livene[27m[7ms[27m[7msProbe":{"httpGet":{"path":"/healthz","port":"http"}}}]}}}} [27m
+[7m---[27m
+[7m{"apiVersion":"v1","kind":"Service","metadata":{"name":"api","namespace":"ex-253882"},"spec":{"selector":{"app":"api"},"[27m[7mp[27m[7morts":[{"port":8080,"targetPort":"http"}]}} [27m
+[7m---[27m
+[7m{"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"name":"api","namespace":"ex-253882"},"spec"[27m[7m:[27m[7m{"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"api"},"minReplicas":2,"maxReplicas":6,"metrics":[[27m[7m{[27m[7m"type":"Resource","resource":{"name":"cpu","target":{"type":"Utilization","averageUtilization":60}}}]}} [27m
+[7mEOF[27m
+[7mkubectl apply -f k8s/10-api.yaml && kubectl rollout status deploy/api[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Acat > k8s/10-api.yaml <<'EOF'
+{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"api","namespace":"ex-253882","annotations":{"kubernetes.io/change-cause":"v1 : VERSION=1"}},"spec":{"replicas":2,"strategy":{"type":"RollingUpdate","rollingUpdate":{"maxSurge":1,"maxUnavailable":0}},"selector":{"matchLabels":{"app":"api"}},"template":{"metadata":{"labels":{"app":"api"}},"spec":{"containers":[{"name":"api","image":"registry.k8s.io/e2e-test-images/agnhost:2.40","args":["netexec","--http-port=8080"],"ports":[{"name":"http","containerPort":8080}],"env":[{"name":"VERSION","value":"1"}],"resources":{"requests":{"cpu":"50m","memory":"32Mi"},"limits":{"memory":"128Mi"}},"readinessProbe":{"httpGet":{"path":"/healthz","port":"http"}},"livenessProbe":{"httpGet":{"path":"/healthz","port":"http"}}}]}}}}
+---
+{"apiVersion":"v1","kind":"Service","metadata":{"name":"api","namespace":"ex-253882"},"spec":{"selector":{"app":"api"},"ports":[{"port":8080,"targetPort":"http"}]}}
+---
+{"apiVersion":"autoscaling/v2","kind":"HorizontalPodAutoscaler","metadata":{"name":"api","namespace":"ex-253882"},"spec":{"scaleTargetRef":{"apiVersion":"apps/v1","kind":"Deployment","name":"api"},"minReplicas":2,"maxReplicas":6,"metrics":[{"type":"Resource","resource":{"name":"cpu","target":{"type":"Utilization","averageUtilization":60}}}]}}
+EOF
+kubectl apply -f k8s/10-api.yaml && kubectl rollout status deploy/api
+[?2004ldeployment.apps/api created
+service/api created
+horizontalpodautoscaler.autoscaling/api created
+Waiting for deployment "api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "api" successfully rolled out
+[?2004h[20:53:57 253882@MaRyamD Devoir-k8s]$ [7mgit add -A && git commit -m "ex2 : api, service, hpa" && git push[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit add -A && git commit -m "ex2 : api, service, hpa" && git push
+[?2004l[develop 68e5f1a] ex2 : api, service, hpa
+ 3 files changed, 56 insertions(+), 1 deletion(-)
+ create mode 100644 k8s/10-api.yaml
+ create mode 100644 preuves/session-2.log
+Username for 'https://github.com': kubectl apply -f k8s/10-api.yaml                                mariama1326
+Password for 'https://mariama1326@github.com': 
+remote: Invalid username or token. Password authentication is not supp
