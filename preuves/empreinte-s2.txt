@@ -1,0 +1,9 @@
+matricule  : 253882
+empreinte  : n° 2
+date (UTC) : 2026-12-23 21:23:32
+machine    : MaRyamD — Linux 6.6.87.2-microsoft-standard-WSL2
+contexte   : docker-desktop
+namespace  : ex-253882 (uid 0aa47364-81be-4a14-9da1-f164d14b4e2b)
+nœuds      : docker-desktop=192.168.65.3 uid=2b6bca8b-a26f-4861-ae69-7420c2f629cf créé=2026-11-09T12:00:32Z 
+kubelet    : v1.34.1
+EMPREINTE  : 7f1b388a5f34

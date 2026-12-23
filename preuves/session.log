@@ -452,4 +452,112 @@ deployment.apps/front created
 service/front created
 [?2004h[21:11:24 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/front[27mkubectl rollout status deploy/front
 [?2004ldeployment "front" successfully rolled out
-[?2004h[21:11:33 253882@MaRyamD Devoir-k8s]$ [7mfor i in $(seq 1 8); do curl -s http://127.0.0.1:30482/api/hostname; echo; done[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor i in $(seq 1 8); do curl -s http://127.0.0.1:
+[?2004h[21:11:33 253882@MaRyamD Devoir-k8s]$ [7mfor i in $(seq 1 8); do curl -s http://127.0.0.1:30482/api/hostname; echo; done[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cfor i in $(seq 1 8); do curl -s http://127.0.0.1:30482/api/hostname; echo; done
+[?2004lapi-776746498d-822vw
+api-776746498d-cw9wb
+api-776746498d-cw9wb
+api-776746498d-cw9wb
+api-776746498d-822vw
+api-776746498d-822vw
+api-776746498d-822vw
+api-776746498d-822vw
+[?2004h[21:13:07 253882@MaRyamD Devoir-k8s]$ [7mkubectl get pods -l app=api[27mkubectl get pods -l app=api
+[?2004lNAME                   READY   STATUS    RESTARTS   AGE
+api-776746498d-822vw   1/1     Running   0          13m
+api-776746498d-cw9wb   1/1     Running   0          13m
+[?2004h[21:13:16 253882@MaRyamD Devoir-k8s]$ [7mkubectl get endpointslices -o wide -l kubernetes.io/service-name=api[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get endpointslices -o wide -l kubernetes.io/service-name=api
+[?2004lNAME        ADDRESSTYPE   PORTS   ENDPOINTS             AGE
+api-dzcpb   IPv4          8080    10.1.0.255,10.1.1.0   21m
+[?2004h[21:14:41 253882@MaRyamD Devoir-k8s]$ [7mkubectl run dns --rm -it --restart=Never --image=public.ecr.aws/docker/library/busybox:1.36 -- nslo[27m[7mo[27m[7mkup api.ex-253882.svc.cluster.local[27m[A[C[Ckubectl run dns --rm -it --restart=Never --image=public.ecr.aws/docker/library/busybox:1.36 -- nslookup api.ex-253882.svc.cluster.local
+[?2004lServer:		10.96.0.10
+Address:	10.96.0.10:53
+
+
+Name:	api.ex-253882.svc.cluster.local
+Address: 10.108.132.138
+
+pod "dns" deleted from ex-253882 namespace
+[?2004h[21:15:05 253882@MaRyamD Devoir-k8s]$ [7msed -i 's/devoir Kubernetes<\/h1>/devoir Kubernetes - Version 2<\/h1>/' k8s/20-front.yaml[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csed -i 's/devoir Kubernetes<\/h1>/devoir Kubernetes - Version 2<\/h1>/' k8s/20-front.yaml
+[?2004l[?2004h[21:16:54 253882@MaRyamD Devoir-k8s]$ [7mkubectl apply -f k8s/20-front.yaml[27mkubectl apply -f k8s/20-front.yaml
+[?2004lconfigmap/front-site configured
+deployment.apps/front unchanged
+service/front unchanged
+[?2004h[21:17:01 253882@MaRyamD Devoir-k8s]$ [K[21:17:01 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout restart deploy/front[27mkubectl rollout restart deploy/front
+[?2004ldeployment.apps/front restarted
+[?2004h[21:19:32 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/front[27mkubectl rollout status deploy/front
+[?2004lWaiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "front" rollout to finish: 1 old replicas are pending termination...
+deployment "front" successfully rolled out
+[?2004h[21:19:40 253882@MaRyamD Devoir-k8s]$ [7mgit add -A[27mgit add -A
+[?2004l[?2004h[21:20:27 253882@MaRyamD Devoir-k8s]$ [7mgit commit -m "ex3 : front, services, dns"[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Cgit commit -m "ex3 : front, services, dns"
+[?2004l[develop 6837790] ex3 : front, services, dns
+ 3 files changed, 63 insertions(+), 1 deletion(-)
+ create mode 100644 k8s/20-front.yaml
+[?2004h[21:20:35 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+Enumerating objects: 12, done.
+Counting objects:   8% (1/12)Counting objects:  16% (2/12)Counting objects:  25% (3/12)Counting objects:  33% (4/12)Counting objects:  41% (5/12)Counting objects:  50% (6/12)Counting objects:  58% (7/12)Counting objects:  66% (8/12)Counting objects:  75% (9/12)Counting objects:  83% (10/12)Counting objects:  91% (11/12)Counting objects: 100% (12/12)Counting objects: 100% (12/12), done.
+Delta compression using up to 12 threads
+Compressing objects:  14% (1/7)Compressing objects:  28% (2/7)Compressing objects:  42% (3/7)Compressing objects:  57% (4/7)Compressing objects:  71% (5/7)Compressing objects:  85% (6/7)Compressing objects: 100% (7/7)Compressing objects: 100% (7/7), done.
+Writing objects:  14% (1/7)Writing objects:  28% (2/7)Writing objects:  42% (3/7)Writing objects:  57% (4/7)Writing objects:  71% (5/7)Writing objects: 100% (7/7)Writing objects: 100% (7/7), 3.03 KiB | 1.51 MiB/s, done.
+Total 7 (delta 4), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/4)[Kremote: Resolving deltas:  25% (1/4)[Kremote: Resolving deltas:  50% (2/4)[Kremote: Resolving deltas:  75% (3/4)[Kremote: Resolving deltas: 100% (4/4)[Kremote: Resolving deltas: 100% (4/4), completed with 3 local objects.[K
+remote: This repository moved. Please use the new location:[K
+remote:   https://github.com/mariama1326/devoir-k8s-253882.git[K
+To https://github.com/mariama1326/Devoir-k8s.git
+   7e25c16..6837790  develop -> develop
+[?2004h[21:20:58 253882@MaRyamD Devoir-k8s]$ [7mkubectl delete ns ex-253882 --wait[27mkubectl delete ns ex-253882 --wait
+[?2004lnamespace "ex-253882" deleted
+kubectl apply -f k8s/00-namespace.yaml
+
+[?2004h[21:22:05 253882@MaRyamD Devoir-k8s]$ kubectl apply -f k8s/00-namespace.yaml
+[?2004lnamespace/ex-253882 created
+[?2004h[21:22:05 253882@MaRyamD Devoir-k8s]$ 
+[?2004l[?2004h[21:22:05 253882@MaRyamD Devoir-k8s]$ [7mbash k8s/02-secret.sh[27mbash k8s/02-secret.sh
+[?2004lMot de passe PostgreSQL : 
+secret/db-secret created
+[?2004h[21:22:18 253882@MaRyamD Devoir-k8s]$ [7mkubectl apply -f k8s/[27mkubectl apply -f k8s/
+[?2004lnamespace/ex-253882 unchanged
+resourcequota/quota created
+limitrange/limites created
+configmap/etudiant created
+deployment.apps/api created
+service/api created
+horizontalpodautoscaler.autoscaling/api created
+configmap/front-site created
+deployment.apps/front created
+service/front created
+[?2004h[21:22:28 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/api[27mkubectl rollout status deploy/api
+[?2004ldeployment "api" successfully rolled out
+[?2004h[21:22:35 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/api[27mkubectl rollout status deploy/api
+[?2004ldeployment "api" successfully rolled out
+[?2004h[21:22:42 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/front[27mkubectl rollout status deploy/front
+[?2004ldeployment "front" successfully rolled out
+[?2004h[21:23:17 253882@MaRyamD Devoir-k8s]$ [7mkubectl get all[27mkubectl get all
+[?2004lNAME                         READY   STATUS    RESTARTS   AGE
+pod/api-79c999ff6f-jg4mf     1/1     Running   0          56s
+pod/api-79c999ff6f-v4m5j     1/1     Running   0          56s
+pod/front-6ff9c46fc9-5z9pn   1/1     Running   0          56s
+pod/front-6ff9c46fc9-cnp5x   1/1     Running   0          56s
+
+NAME            TYPE        CLUSTER-IP       EXTERNAL-IP   PORT(S)        AGE
+service/api     ClusterIP   10.111.15.153    <none>        8080/TCP       56s
+service/front   NodePort    10.105.105.186   <none>        80:30482/TCP   56s
+
+NAME                    READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/api     2/2     2            2           56s
+deployment.apps/front   2/2     2            2           56s
+
+NAME                               DESIRED   CURRENT   READY   AGE
+replicaset.apps/api-79c999ff6f     2         2         2       56s
+replicaset.apps/front-6ff9c46fc9   2         2         2       56s
+
+NAME                                      REFERENCE        TARGETS              MINPODS   MAXPODS   REPLICAS   AGE
+horizontalpodautoscaler.autoscaling/api   Deployment/api   cpu: <unknown>/60%   2         6         2          56s
+[?2004h[21:23:24 253882@MaRyamD Devoir-k8s]$ [7m./scripts/empreinte.sh 2[27m./scripts/empreinte.sh 2
+[?2004lmatricule  : 253882
+empreinte  : n° 2
+date (UTC) : 2026-12-23 21:23:32
+machine    : MaRyamD — Linux 6.6.87.2-microsoft-standard-WSL2
+co
