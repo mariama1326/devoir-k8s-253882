@@ -763,4 +763,73 @@ Events:
   Normal   Started    75s (x5 over 2m44s)  kubelet            Started container worker
   Warning  BackOff    4s (x17 over 2m42s)  kubelet            Back-off restarting failed container worker in pod worker-84c5b59ff7-s24gf_ex-253882(08f96558-155c-4db6-9669-b89af16f6317)
 [?2004h[21:37:56 253882@MaRyamD Devoir-k8s]$ [7mcat > k8s/50-worker.yaml <<'EOF'[27m
-[7m{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"worker","namespace":"ex-253882"},"spec":[27m[7m{[27m[7m"replicas":1,"selector":{"matchLabels":{"app":"worker"}},"template":{"metadata":{"labels":{"app":"worke[27m[7mr[27m[7m"}},"spec":{"containers":[{"name":"worker","image":"public.ecr.aws/docker/library/busybox:1.36","comman[27m[7md[27m[7m":["sh","-c","x=$(head -c 60000000 /dev/zero | tr \"\\000\" a); touch /tmp/pret; while true; do echo \"[27m[7mt[27m[7mraitement $(date +%T)\"; sleep 5; done"],"resources":{"requests":{"cpu":"10m","memory":"128Mi"},"limits[27m[7m"[27m[7m:{"memory":"256Mi"}},"readinessProbe":{"exec":{"c
+[7m{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"worker","namespace":"ex-253882"},"spec":[27m[7m{[27m[7m"replicas":1,"selector":{"matchLabels":{"app":"worker"}},"template":{"metadata":{"labels":{"app":"worke[27m[7mr[27m[7m"}},"spec":{"containers":[{"name":"worker","image":"public.ecr.aws/docker/library/busybox:1.36","comman[27m[7md[27m[7m":["sh","-c","x=$(head -c 60000000 /dev/zero | tr \"\\000\" a); touch /tmp/pret; while true; do echo \"[27m[7mt[27m[7mraitement $(date +%T)\"; sleep 5; done"],"resources":{"requests":{"cpu":"10m","memory":"128Mi"},"limits[27m[7m"[27m[7m:{"memory":"256Mi"}},"readinessProbe":{"exec":{"command":["cat","/tmp/pret"]},"periodSeconds":5}}]}}}} [27m
+[7mEOF[27m[A[A[A[A[A[A[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ccat > k8s/50-worker.yaml <<'EOF'
+{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"worker","namespace":"ex-253882"},"spec":{"replicas":1,"selector":{"matchLabels":{"app":"worker"}},"template":{"metadata":{"labels":{"app":"worker"}},"spec":{"containers":[{"name":"worker","image":"public.ecr.aws/docker/library/busybox:1.36","command":["sh","-c","x=$(head -c 60000000 /dev/zero | tr \"\\000\" a); touch /tmp/pret; while true; do echo \"traitement $(date +%T)\"; sleep 5; done"],"resources":{"requests":{"cpu":"10m","memory":"128Mi"},"limits":{"memory":"256Mi"}},"readinessProbe":{"exec":{"command":["cat","/tmp/pret"]},"periodSeconds":5}}]}}}}
+EOF
+[?2004l[?2004h[21:39:07 253882@MaRyamD Devoir-k8s]$ [7mkubectl apply -f k8s/50-worker.yaml[27mkubectl apply -f k8s/50-worker.yaml
+[?2004ldeployment.apps/worker configured
+[?2004h[21:39:18 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/worker[27mkubectl rollout status deploy/worker
+[?2004ldeployment "worker" successfully rolled out
+[?2004h[21:39:24 253882@MaRyamD Devoir-k8s]$ [7mkubectl get pods -l app=worker[27mkubectl get pods -l app=worker
+[?2004lNAME                      READY   STATUS    RESTARTS   AGE
+worker-5b55db99cf-6mlft   1/1     Running   0          30s
+[?2004h[21:39:48 253882@MaRyamD Devoir-k8s]$ [7mkubectl logs deploy/worker[27mkubectl logs deploy/worker
+[?2004ltraitement 21:39:20
+traitement 21:39:25
+traitement 21:39:30
+traitement 21:39:35
+traitement 21:39:40
+traitement 21:39:45
+traitement 21:39:50
+traitement 21:39:55
+[?2004h[21:39:55 253882@MaRyamD Devoir-k8s]$ [7mgit add -A[27mgit add -A
+[?2004l[?2004h[21:40:28 253882@MaRyamD Devoir-k8s]$ [7mgit commit -m "ex5 : diagnostic worker"[27mgit commit -m "ex5 : diagnostic worker"
+[?2004l[develop 5fc96b6] ex5 : diagnostic worker
+ 3 files changed, 108 insertions(+), 1 deletion(-)
+ create mode 100644 k8s/50-worker.yaml
+[?2004h[21:40:35 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+Enumerating objects: 12, done.
+Counting objects:   8% (1/12)Counting objects:  16% (2/12)Counting objects:  25% (3/12)Counting objects:  33% (4/12)Counting objects:  41% (5/12)Counting objects:  50% (6/12)Counting objects:  58% (7/12)Counting objects:  66% (8/12)Counting objects:  75% (9/12)Counting objects:  83% (10/12)Counting objects:  91% (11/12)Counting objects: 100% (12/12)Counting objects: 100% (12/12), done.
+Delta compression using up to 12 threads
+Compressing objects:  14% (1/7)Compressing objects:  28% (2/7)Compressing objects:  42% (3/7)Compressing objects:  57% (4/7)Compressing objects:  71% (5/7)Compressing objects:  85% (6/7)Compressing objects: 100% (7/7)Compressing objects: 100% (7/7), done.
+Writing objects:  14% (1/7)Writing objects:  28% (2/7)Writing objects:  42% (3/7)Writing objects:  57% (4/7)Writing objects:  71% (5/7)Writing objects: 100% (7/7)Writing objects: 100% (7/7), 3.38 KiB | 1.69 MiB/s, done.
+Total 7 (delta 5), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/5)[Kremote: Resolving deltas:  20% (1/5)[Kremote: Resolving deltas:  40% (2/5)[Kremote: Resolving deltas:  60% (3/5)[Kremote: Resolving deltas:  80% (4/5)[Kremote: Resolving deltas: 100% (5/5)[Kremote: Resolving deltas: 100% (5/5), completed with 4 local objects.[K
+remote: This repository moved. Please use the new location:[K
+remote:   https://github.com/mariama1326/devoir-k8s-253882.git[K
+To https://github.com/mariama1326/Devoir-k8s.git
+   279f541..5fc96b6  develop -> develop
+[?2004h[21:40:53 253882@MaRyamD Devoir-k8s]$ [7mcat > k8s/40-rbac.yaml <<'EOF'[27m
+[7m{"apiVersion":"v1","kind":"ServiceAccount","metadata":{"name":"auditeur","namespace":"ex-253882"}}[27m
+[7m---[27m
+[7m{"apiVersion":"rbac.authorization.k8s.io/v1","kind":"Role","metadata":{"name":"lecture","namespace":"ex-[27m[7m2[27m[7m53882"},"rules":[{"apiGroups":[""],"resources":["pods","pods/log","services"],"verbs":["get","list","wa[27m[7mt[27m[7mch"]},{"apiGroups":["apps"],"resources":["deployments","statefulsets"],"verbs":["get","list","watch"]}][27m[7m}[27m[7m [27m
+[7m---[27m
+[7m{"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"name":"lecture-auditeur",[27m[7m"[27m[7mnamespace":"ex-253882"},"subjects":[{"kind":"ServiceAccount","name":"auditeur","namespace":"ex-253882"}[27m[7m][27m[7m,"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"lecture"}} [27m
+[7mEOF[27m
+[7mcat > k8s/41-netpol.yaml <<'EOF'[27m
+[7m{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"refus-par-defaut","names[27m[7mp[27m[7mace":"ex-253882"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}} [27m
+[7m---[27m
+[7m{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"front-adminer","namespac[27m[7me[27m[7m":"ex-253882"},"spec":{"podSelector":{"matchExpressions":[{"key":"app","operator":"In","values":["front[27m[7m"[27m[7m,"adminer"]}]},"policyTypes":["Ingress"],"ingress":[{}]}} [27m
+[7m---[27m
+[7m{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"api-depuis-front","names[27m[7mp[27m[7mace":"ex-253882"},"spec":{"podSelector":{"matchLabels":{"app":"api"}},"policyTypes":["Ingress"],"ingres[27m[7ms[27m[7m":[{"from":[{"podSelector":{"matchLabels":{"app":"front"}}}],"ports":[{"port":8080}]}]}} [27m
+[7m---[27m
+[7m{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"postgres-depuis-adminer"[27m[7m,[27m[7m"namespace":"ex-253882"},"spec":{"podSelector":{"matchLabels":{"app":"postgres"}},"policyTypes":["Ingre[27m[7ms[27m[7ms"],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"adminer"}}}],"ports":[{"port":5432}]}]}} [27m
+[7mEOF[27m
+[7mkubectl apply -f k8s/40-rbac.yaml -f k8s/41-netpol.yaml[27m[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[A[Acat > k8s/40-rbac.yaml <<'EOF'
+{"apiVersion":"v1","kind":"ServiceAccount","metadata":{"name":"auditeur","namespace":"ex-253882"}}
+---
+{"apiVersion":"rbac.authorization.k8s.io/v1","kind":"Role","metadata":{"name":"lecture","namespace":"ex-253882"},"rules":[{"apiGroups":[""],"resources":["pods","pods/log","services"],"verbs":["get","list","watch"]},{"apiGroups":["apps"],"resources":["deployments","statefulsets"],"verbs":["get","list","watch"]}]}
+---
+{"apiVersion":"rbac.authorization.k8s.io/v1","kind":"RoleBinding","metadata":{"name":"lecture-auditeur","namespace":"ex-253882"},"subjects":[{"kind":"ServiceAccount","name":"auditeur","namespace":"ex-253882"}],"roleRef":{"apiGroup":"rbac.authorization.k8s.io","kind":"Role","name":"lecture"}}
+EOF
+cat > k8s/41-netpol.yaml <<'EOF'
+{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"refus-par-defaut","namespace":"ex-253882"},"spec":{"podSelector":{},"policyTypes":["Ingress"]}}
+---
+{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"front-adminer","namespace":"ex-253882"},"spec":{"podSelector":{"matchExpressions":[{"key":"app","operator":"In","values":["front","adminer"]}]},"policyTypes":["Ingress"],"ingress":[{}]}}
+---
+{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"api-depuis-front","namespace":"ex-253882"},"spec":{"podSelector":{"matchLabels":{"app":"api"}},"policyTypes":["Ingress"],"ingress":[{"from":[{"podSelector":{"matchLabels":{"app":"front"}}}],"ports":[{"port":8080}]}]}}
+---
+{"apiVersion":"networking.k8s.io/v1","kind":"NetworkPolicy","metadata":{"name":"postgres-depuis-adminer","namespace":"ex-253882"},"spec":{"
