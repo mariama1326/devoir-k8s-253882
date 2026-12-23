@@ -337,4 +337,62 @@ deployment "api" successfully rolled out
  create mode 100644 preuves/session-2.log
 Username for 'https://github.com': kubectl apply -f k8s/10-api.yaml                                mariama1326
 Password for 'https://mariama1326@github.com': 
-remote: Invalid username or token. Password authentication is not supp
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/mariama1326/Devoir-k8s.git/'
+[?2004h[20:55:20 253882@MaRyamD Devoir-k8s]$ git add -A && git commit -m "ex2 : api, service, hpa" && git push
+[?2004l[develop ba32330] ex2 : api, service, hpa
+ 1 file changed, 28 insertions(+), 1 deletion(-)
+Username for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+remote: Invalid username or token. Password authentication is not supported for Git operations.
+fatal: Authentication failed for 'https://github.com/mariama1326/Devoir-k8s.git/'
+[?2004h[20:55:34 253882@MaRyamD Devoir-k8s]$ git add -A && git commit -m "ex2 : api, service, hpa" && git push[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mkubectl apply -f k8s/10-api.yaml[27mkubectl apply -f k8s/10-api.yaml
+[?2004ldeployment.apps/api unchanged
+service/api unchanged
+horizontalpodautoscaler.autoscaling/api unchanged
+[?2004h[20:56:32 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/api[27m
+[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl rollout status deploy/api
+[A
+[?2004ldeployment "api" successfully rolled out
+[?2004h[20:56:42 253882@MaRyamD Devoir-k8s]$ [7mkubectl get deploy,pods -o wide -l app=api[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl get deploy,pods -o wide -l app=api
+[?2004lNAME                       READY   STATUS    RESTARTS   AGE     IP           NODE             NOMINATED NODE   READINESS GATES
+pod/api-79c999ff6f-gk7hx   1/1     Running   0          3m11s   10.1.0.253   docker-desktop   <none>           <none>
+pod/api-79c999ff6f-zjd6d   1/1     Running   0          3m11s   10.1.0.254   docker-desktop   <none>           <none>
+[?2004h[20:56:52 253882@MaRyamD Devoir-k8s]$ git add -A
+[?2004l[?2004h[20:57:30 253882@MaRyamD Devoir-k8s]$ git commit -m ""[23@[7mex2 : api, service, hpa[27mex2 : api, service, hpa[C[C[C[C[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[K[7mgit commit -m "ex2 : api, service, hpa"[27mgit commit -m "ex2 : api, service, hpa"
+[?2004lOn branch develop
+Your branch is ahead of 'origin/develop' by 2 commits.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+[?2004h[20:58:15 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+Enumerating objects: 15, done.
+Counting objects:   6% (1/15)Counting objects:  13% (2/15)Counting objects:  20% (3/15)Counting objects:  26% (4/15)Counting objects:  33% (5/15)Counting objects:  40% (6/15)Counting objects:  46% (7/15)Counting objects:  53% (8/15)Counting objects:  60% (9/15)Counting objects:  66% (10/15)Counting objects:  73% (11/15)Counting objects:  80% (12/15)Counting objects:  86% (13/15)Counting objects:  93% (14/15)Counting objects: 100% (15/15)Counting objects: 100% (15/15), done.
+Delta compression using up to 12 threads
+Compressing objects:   9% (1/11)Compressing objects:  18% (2/11)Compressing objects:  27% (3/11)Compressing objects:  36% (4/11)Compressing objects:  45% (5/11)Compressing objects:  54% (6/11)Compressing objects:  63% (7/11)Compressing objects:  72% (8/11)Compressing objects:  81% (9/11)Compressing objects:  90% (10/11)Compressing objects: 100% (11/11)Compressing objects: 100% (11/11), done.
+Writing objects:   9% (1/11)Writing objects:  18% (2/11)Writing objects:  27% (3/11)Writing objects:  36% (4/11)Writing objects:  45% (5/11)Writing objects:  54% (6/11)Writing objects:  72% (8/11)Writing objects:  81% (9/11)Writing objects:  90% (10/11)Writing objects: 100% (11/11)Writing objects: 100% (11/11), 3.09 KiB | 1.54 MiB/s, done.
+Total 11 (delta 7), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/7)[Kremote: Resolving deltas:  14% (1/7)[Kremote: Resolving deltas:  28% (2/7)[Kremote: Resolving deltas:  42% (3/7)[Kremote: Resolving deltas:  57% (4/7)[Kremote: Resolving deltas:  71% (5/7)[Kremote: Resolving deltas:  85% (6/7)[Kremote: Resolving deltas: 100% (7/7)[Kremote: Resolving deltas: 100% (7/7), completed with 3 local objects.[K
+remote: This repository moved. Please use the new location:[K
+remote:   https://github.com/mariama1326/devoir-k8s-253882.git[K
+To https://github.com/mariama1326/Devoir-k8s.git
+   fdd630d..ba32330  develop -> develop
+[?2004h[20:58:53 253882@MaRyamD Devoir-k8s]$ [7mkubectl set env deploy/api VERSION=2[27mkubectl set env deploy/api VERSION=2
+[?2004ldeployment.apps/api env updated
+[?2004h[20:59:26 253882@MaRyamD Devoir-k8s]$ [7mkubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v2 : VERSION=2[27m[7m"[27m[A[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl annotate deploy/api --overwrite kubernetes.io/change-cause="v2 : VERSION=2"
+[?2004ldeployment.apps/api annotated
+[?2004h[20:59:41 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/api[27mkubectl rollout status deploy/api
+[?2004ldeployment "api" successfully rolled out
+[?2004h[20:59:53 253882@MaRyamD Devoir-k8s]$ [7mkubectl set image deploy/api api=registry.k8s.io/e2e-test-images/agnhost:2.40-isi[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl set image deploy/api api=registry.k8s.io/e2e-test-images/agnhost:2.40-isi
+[?2004ldeployment.apps/api image updated
+[?2004h[21:00:31 253882@MaRyamD Devoir-k8s]$ [7mkubectl rollout status deploy/api --timeout=60s[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Ckubectl rollout status deploy/api --timeout=60s
+[?2004lWaiting for deployment "api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+[?2004h[21:01:45 253882@MaRyamD Devoir-k8s]$ [7mkubectl get pods -l app=api -o wide[27mkubectl get pods -l app=api -o wide
+[?2004lNAME                   READY   STATUS             RESTARTS   AGE     IP           NODE             NOMINATED NODE   READINESS GATES
+api-69789cb59d-xwd2j   0/1     ImagePullBackOff   0          80s     10.1.1.1     docker-desktop   <none>           <none>
+api-776746498d-822vw   1/1     Running            0          2m23s   10.1.1.0     docker-desktop   <none>           <none>
+api-776746498d-cw9wb   1/1     Running            0          2m25s   10.1.0.255   docker-desktop   <none>           <none>
+[?2004h[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:51 253882@MaRyamD Devoir-k8s]$ [K[21:01:
