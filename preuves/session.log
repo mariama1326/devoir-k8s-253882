@@ -260,4 +260,54 @@ Enumerating objects: 12, done.
 Counting objects:   8% (1/12)Counting objects:  16% (2/12)Counting objects:  25% (3/12)Counting objects:  33% (4/12)Counting objects:  41% (5/12)Counting objects:  50% (6/12)Counting objects:  58% (7/12)Counting objects:  66% (8/12)Counting objects:  75% (9/12)Counting objects:  83% (10/12)Counting objects:  91% (11/12)Counting objects: 100% (12/12)Counting objects: 100% (12/12), done.
 Delta compression using up to 12 threads
 Compressing objects:  12% (1/8)Compressing objects:  25% (2/8)Compressing objects:  37% (3/8)Compressing objects:  50% (4/8)Compressing objects:  62% (5/8)Compressing objects:  75% (6/8)Compressing objects:  87% (7/8)Compressing objects: 100% (8/8)Compressing objects: 100% (8/8), done.
-Writing objects: 
+Writing objects:  12% (1/8)Writing objects:  25% (2/8)Writing objects:  37% (3/8)Writing objects:  50% (4/8)Writing objects:  62% (5/8)Writing objects:  75% (6/8)Writing objects:  87% (7/8)Writing objects: 100% (8/8)Writing objects: 100% (8/8), 5.27 KiB | 1.32 MiB/s, done.
+Total 8 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/2)[Kremote: Resolving deltas:  50% (1/2)[Kremote: Resolving deltas: 100% (2/2)[Kremote: Resolving deltas: 100% (2/2), completed with 2 local objects.[K
+remote: This repository moved. Please use the new location:[K
+remote:   https://github.com/mariama1326/devoir-k8s-253882.git[K
+To https://github.com/mariama1326/Devoir-k8s.git
+   0fa7fbb..18406c7  develop -> develop
+[?2004h[20:45:43 253882@MaRyamD Devoir-k8s]$ git add -A
+[?2004l[?2004h[20:49:21 253882@MaRyamD Devoir-k8s]$ git commit -m "rendu/[K"
+[?2004l[develop fdd630d] rendu
+ 1 file changed, 58 insertions(+), 1 deletion(-)
+[?2004h[20:49:38 253882@MaRyamD Devoir-k8s]$ git push
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+Enumerating objects: 7, done.
+Counting objects:  14% (1/7)Counting objects:  28% (2/7)Counting objects:  42% (3/7)Counting objects:  57% (4/7)Counting objects:  71% (5/7)Counting objects:  85% (6/7)Counting objects: 100% (7/7)Counting objects: 100% (7/7), done.
+Delta compression using up to 12 threads
+Compressing objects:  25% (1/4)Compressing objects:  50% (2/4)Compressing objects:  75% (3/4)Compressing objects: 100% (4/4)Compressing objects: 100% (4/4), done.
+Writing objects:  25% (1/4)Writing objects:  50% (2/4)Writing objects:  75% (3/4)Writing objects: 100% (4/4)Writing objects: 100% (4/4), 1.14 KiB | 1.14 MiB/s, done.
+Total 4 (delta 3), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas:   0% (0/3)[Kremote: Resolving deltas:  33% (1/3)[Kremote: Resolving deltas:  66% (2/3)[Kremote: Resolving deltas: 100% (3/3)[Kremote: Resolving deltas: 100% (3/3), completed with 3 local objects.[K
+remote: This repository moved. Please use the new location:[K
+remote:   https://github.com/mariama1326/devoir-k8s-253882.git[K
+To https://github.com/mariama1326/Devoir-k8s.git
+   18406c7..fdd630d  develop -> develop
+[?2004h[20:50:06 253882@MaRyamD Devoir-k8s]$ git tag rendu
+[?2004l[?2004h[20:50:15 253882@MaRyamD Devoir-k8s]$ git push --tags
+[?2004lUsername for 'https://github.com': mariama1326
+Password for 'https://mariama1326@github.com': 
+Total 0 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: This repository moved. Please use the new location:[K
+remote:   https://github.com/mariama1326/devoir-k8s-253882.git[K
+To https://github.com/mariama1326/Devoir-k8s.git
+ * [new tag]         rendu -> rendu
+[?2004h[20:50:53 253882@MaRyamD Devoir-k8s]$ [7mscript -q preuves/session-2.log[27mscript -q preuves/session-2.log
+[?2004l[?2004h]0;dell@MaRyamD: ~/Devoir-k8s[01;32mdell@MaRyamD[00m:[01;34m~/Devoir-k8s[00m$ [7msource scripts/params.sh 253882[27m[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[C[Csource scripts/params.sh 253882
+[?2004l==== Paramètres personnels — matricule 253882 ====
+Namespace .............. ex-253882
+Réplicas de l'API ...... 2
+Limite mémoire API ..... 128Mi
+NodePort front ......... 30482
+NodePort Adminer ....... 31482
+Base PostgreSQL ........ isi_253882
+Couleur du front ....... darkorange
+Nœud ................... docker-desktop
+Accès aux NodePorts .... http://127.0.0.1:<port>
+[?2004h[20:52:34 253882@MaRyamD Devoir-k8s]$ [7mkubectl get deploy,svc api[27mkubectl get deploy,svc api
+[?2004lError from server (NotFound): deployments.apps "api" not found
+Error from server (NotFound): services "api" not found
+[?2004h[20:52:42 253882@MaRyamD Devoir-k8s]$ [7mcat > k8s/10-api.yaml <<'EOF'[27m
+[7m{"apiVersion":"apps/v1","kind":"Deployment","metadata":{"name":"api","namespace":"ex-253882","annotations":{"kubernetes
